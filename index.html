@@ -9,8 +9,6 @@
       --miku-teal: #39C5BB;
       --miku-cyan: #6ef7ee;
       --miku-pink: #E12885;
-      --bg-dark: #090d16;
-      --bg-mid: #0d1b2a;
       --card-bg: rgba(16, 26, 43, 0.72);
       --border-glow: rgba(57, 197, 187, 0.35);
     }
@@ -33,7 +31,7 @@
       line-height: 1.7;
     }
 
-    /* 滑鼠音符粒子畫布 (覆蓋全螢幕但不阻擋點擊) */
+    /* 滑鼠音符粒子畫布 */
     #particle-canvas {
       position: fixed;
       inset: 0;
@@ -69,6 +67,12 @@
       letter-spacing: 1px;
     }
 
+    .nav-logo img {
+      width: 46px;
+      height: 36px;
+      object-fit: contain;
+    }
+
     nav {
       display: flex;
       gap: 1.5rem;
@@ -88,7 +92,7 @@
       text-shadow: 0 0 10px rgba(57, 197, 187, 0.8);
     }
 
-    /* 第一屏：WebGL 互動主視覺 */
+    /* 第一屏主視覺 */
     #hero {
       position: relative;
       height: 100vh;
@@ -118,10 +122,16 @@
     }
 
     .hero-logo-box {
-      width: 280px;
+      width: 320px;
       max-width: 75vw;
       margin: 0 auto 1.2rem;
       filter: drop-shadow(0 0 18px rgba(57, 197, 187, 0.65));
+    }
+
+    .hero-logo-box img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .hero-badge {
@@ -170,7 +180,6 @@
       box-shadow: 0 0 30px rgba(57, 197, 187, 0.85);
     }
 
-    /* 一鏡到底滾動內容區 */
     main {
       position: relative;
       z-index: 2;
@@ -210,7 +219,7 @@
       color: #fff;
     }
 
-    /* 1. 角色簡介卡片 */
+    /* 角色簡介卡片 */
     .profile-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -248,7 +257,7 @@
       font-weight: 600;
     }
 
-    /* 2. 延伸系列 (雪初音、魔法初音) */
+    /* 延伸系列 */
     .variant-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -281,7 +290,11 @@
       border: 1px solid #f472b6;
     }
 
-    /* 3. 歷年演唱會時間軸 */
+    .variant-card a {
+      color: var(--miku-cyan);
+    }
+
+    /* 演唱會時間軸 */
     .timeline {
       position: relative;
       padding-left: 2rem;
@@ -318,7 +331,7 @@
       font-size: 1.1rem;
     }
 
-    /* 4. 破億播放量神曲 */
+    /* 破億播放量歌曲 */
     .song-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -348,7 +361,25 @@
       width: fit-content;
     }
 
-    /* 頁尾與版權聲明區 */
+    .song-link {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 1rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      background: var(--miku-teal);
+      color: #041014;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .song-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(57, 197, 187, 0.6);
+    }
+
+    /* 頁尾與版權聲明 */
     footer {
       position: relative;
       z-index: 2;
@@ -375,35 +406,58 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header {
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      nav {
+        justify-content: flex-end;
+        gap: 0.4rem 0.8rem;
+      }
+
+      nav a {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- 全螢幕滑鼠蔥綠色音符粒子畫布 -->
-  <canvas id="particle-canvas"></canvas>
+  <!-- 滑鼠音符粒子畫布 -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <!-- 頂部導覽列 -->
   <header>
     <a href="#hero" class="nav-logo">
-      <!-- 迷你版 01 聲波 Logo -->
-      <svg width="46" height="24" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="65" width="10" height="30" rx="5" fill="#39C5BB"/>
-        <rect x="40" y="45" width="10" height="70" rx="5" fill="#39C5BB"/>
-        <rect x="60" y="30" width="10" height="100" rx="5" fill="#39C5BB"/>
-        <rect x="80" y="50" width="10" height="60" rx="5" fill="#39C5BB"/>
-        <circle cx="155" cy="95" r="36" stroke="#39C5BB" stroke-width="16"/>
-        <path d="M215 55H235V132H215V55Z" fill="#39C5BB"/>
-        <rect x="270" y="50" width="10" height="60" rx="5" fill="#39C5BB"/>
-        <rect x="290" y="30" width="10" height="100" rx="5" fill="#39C5BB"/>
-        <rect x="310" y="45" width="10" height="70" rx="5" fill="#39C5BB"/>
-        <rect x="330" y="65" width="10" height="30" rx="5" fill="#39C5BB"/>
-      </svg>
+      <img src="課程用.png" alt="01 音符 Logo" />
       <span>MIKU 01 ARCHIVE</span>
     </a>
-    <nav>
+
+    <nav aria-label="主要導覽">
       <a href="#intro">01 角色簡介</a>
       <a href="#variants">02 延伸系列</a>
       <a href="#concerts">03 歷年演唱會</a>
@@ -411,21 +465,15 @@
     </nav>
   </header>
 
-  <!-- 第一屏：WebGL 聲波視覺與主 Logo -->
+  <!-- 主視覺 -->
   <section id="hero">
-    <canvas id="webgl-bg"></canvas>
+    <canvas id="webgl-bg" aria-hidden="true"></canvas>
+
     <div class="hero-content">
-      <!-- 依上傳圖片重現的高解析度向量 Logo -->
       <div class="hero-logo-box">
-        <svg viewBox="0 0 360 160" role="img" aria-label="01 logo" xmlns="http://www.w3.org/2000/svg">
-          <g fill="none" stroke="var(--miku-teal)" stroke-linecap="round">
-            <path d="M20 65v30M40 45v70M60 30v100M80 50v60" stroke-width="10"/>
-            <circle cx="155" cy="95" r="36" stroke-width="16"/>
-            <path d="M215 55h20v77h-20z" fill="var(--miku-teal)" stroke="none"/>
-            <path d="M270 50v60M290 30v100M310 45v70M330 65v30" stroke-width="10"/>
-          </g>
-        </svg>
+        <img src="課程用.png" alt="01 音符 Logo" />
       </div>
+
       <span class="hero-badge">VIRTUAL SINGER · DIGITAL ICON</span>
       <h1 class="hero-title">HATSUNE MIKU 01</h1>
       <p class="hero-sub">初音未來虛擬歌姬特展｜用聲音、光與想像，探索未來的歌聲。</p>
@@ -435,7 +483,11 @@
 
   <main>
     <section id="intro" class="content-sec">
-      <div class="sec-header"><div class="sec-num">01 / PROFILE</div><h2 class="sec-title">角色簡介</h2></div>
+      <div class="sec-header">
+        <div class="sec-num">01 / PROFILE</div>
+        <h2 class="sec-title">角色簡介</h2>
+      </div>
+
       <div class="profile-grid">
         <article class="glass-card">
           <h3>初音未來</h3>
@@ -447,6 +499,7 @@
             <li><span class="spec-label">代表色</span><span>初音綠</span></li>
           </ul>
         </article>
+
         <article class="glass-card">
           <h3>人人都能創作</h3>
           <p>她不只是一位角色，也是一個讓音樂人、插畫家與聽眾自由參與的創作平台。</p>
@@ -456,104 +509,256 @@
     </section>
 
     <section id="variants" class="content-sec">
-      <div class="sec-header"><div class="sec-num">02 / VARIANTS</div><h2 class="sec-title">延伸系列</h2></div>
+      <div class="sec-header">
+        <div class="sec-num">02 / VARIANTS</div>
+        <h2 class="sec-title">延伸系列</h2>
+      </div>
+
       <div class="variant-grid">
-        <article class="glass-card variant-card"><span class="variant-tag tag-snow">SNOW MIKU</span><h3>雪未來</h3><p>以北海道冬季風景為靈感，每年透過全新的設計與主題迎接雪祭。</p></article>
-        <article class="glass-card variant-card"><span class="variant-tag tag-magical">MAGICAL MIRAI</span><h3>初音未來魔法未來</h3><p>結合現場演唱會與創作展覽的年度活動，讓未來的音樂在舞台上相遇。</p></article>
+        <article class="glass-card variant-card">
+          <span class="variant-tag tag-snow">SNOW MIKU</span>
+          <h3>雪未來</h3>
+          <p>以北海道冬季風景為靈感，每年透過全新的設計與主題迎接雪祭。</p>
+          <p>
+            <a href="https://x.com/cfm_snowmiku" target="_blank" rel="noopener noreferrer">
+              雪ミク公式帳號
+            </a>
+          </p>
+        </article>
+
+        <article class="glass-card variant-card">
+          <span class="variant-tag tag-magical">MAGICAL MIRAI</span>
+          <h3>初音未來魔法未來</h3>
+          <p>結合現場演唱會與創作展覽的年度活動，讓未來的音樂在舞台上相遇。</p>
+        </article>
       </div>
     </section>
 
     <section id="concerts" class="content-sec">
-      <div class="sec-header"><div class="sec-num">03 / LIVE HISTORY</div><h2 class="sec-title">歷年演唱會</h2></div>
+      <div class="sec-header">
+        <div class="sec-num">03 / LIVE HISTORY</div>
+        <h2 class="sec-title">歷年演唱會</h2>
+      </div>
+
       <div class="timeline">
-        <article class="timeline-item"><div class="year-badge">2009</div><h3>初音未來感謝祭</h3><p>虛擬歌手以全息投影登上現場舞台，開啟新的演出形式。</p></article>
-        <article class="timeline-item"><div class="year-badge">2013</div><h3>MAGICAL MIRAI</h3><p>演唱會與企劃展覽整合，成為粉絲共同參與的年度盛會。</p></article>
-        <article class="timeline-item"><div class="year-badge">2024</div><h3>世界巡迴與全新舞台</h3><p>跨越城市與語言，持續把創作者的歌聲帶給全球觀眾。</p></article>
+        <article class="timeline-item">
+          <div class="year-badge">2009</div>
+          <h3>初音未來感謝祭</h3>
+          <p>虛擬歌手以全息投影登上現場舞台，開啟新的演出形式。</p>
+        </article>
+
+        <article class="timeline-item">
+          <div class="year-badge">2013</div>
+          <h3>MAGICAL MIRAI</h3>
+          <p>演唱會與企劃展覽整合，成為粉絲共同參與的年度盛會。</p>
+        </article>
+
+        <article class="timeline-item">
+          <div class="year-badge">2024</div>
+          <h3>世界巡迴與全新舞台</h3>
+          <p>跨越城市與語言，持續把創作者的歌聲帶給全球觀眾。</p>
+        </article>
       </div>
     </section>
 
     <section id="songs" class="content-sec">
-      <div class="sec-header"><div class="sec-num">04 / SONGS</div><h2 class="sec-title">破億播放量神曲</h2></div>
+      <div class="sec-header">
+        <div class="sec-num">04 / SONGS</div>
+        <h2 class="sec-title">破億播放量神曲</h2>
+      </div>
+
       <div class="song-grid">
-        <article class="song-card"><h3>千本櫻</h3><p>和風旋律與奔放節奏交織的經典作品。</p><span class="song-views">100M+ views</span></article>
-        <article class="song-card"><h3>World is Mine</h3><p>展現角色魅力與舞台感染力的代表曲。</p><span class="song-views">100M+ views</span></article>
-        <article class="song-card"><h3>Tell Your World</h3><p>用簡單而溫暖的旋律連結世界各地的聽眾。</p><span class="song-views">100M+ views</span></article>
+        <article class="song-card">
+          <h3>千本櫻</h3>
+          <p>和風旋律與奔放節奏交織的經典作品。</p>
+          <span class="song-views">100M+ views</span>
+          <a class="song-link" href="https://www.youtube.com/watch?v=shs0rAiwsGQ"
+             target="_blank" rel="noopener noreferrer">點這聽</a>
+        </article>
+
+        <article class="song-card">
+          <h3>World is Mine</h3>
+          <p>展現角色魅力與舞台感染力的代表曲。</p>
+          <span class="song-views">100M+ views</span>
+          <a class="song-link" href="https://www.youtube.com/watch?v=jhl5afLEKdo"
+             target="_blank" rel="noopener noreferrer">點這聽</a>
+        </article>
+
+        <article class="song-card">
+          <h3>Tell Your World</h3>
+          <p>用簡單而溫暖的旋律連結世界各地的聽眾。</p>
+          <span class="song-views">100M+ views</span>
+          <a class="song-link" href="https://www.youtube.com/watch?v=PqJNc9KVIZE"
+             target="_blank" rel="noopener noreferrer">點這聽</a>
+        </article>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="disclaimer-box"><strong>展覽說明</strong><br />本頁為非官方展示用網站概念頁，角色與相關商標權利歸其各自權利人所有。播放量與年份為展示用概略資訊。</div>
-    <p style="margin-top:1.5rem">© MIKU 01 ARCHIVE · Fan-made concept page</p>
+    <div class="disclaimer-box">
+      <strong>展覽說明</strong><br />
+      本頁為非官方展示用網站概念頁，角色與相關商標權利歸其各自權利人所有。播放量與年份為展示用概略資訊。
+    </div>
+    <p style="margin-top: 1.5rem">© MIKU 01 ARCHIVE · Fan-made concept page</p>
   </footer>
 
   <script>
     (() => {
-      const bg = document.getElementById('webgl-bg');
-      const ctx = bg.getContext('2d');
-      const particlesCanvas = document.getElementById('particle-canvas');
-      const particlesCtx = particlesCanvas.getContext('2d');
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let width = 0, height = 0, dpr = 1, animationId;
+      const bg = document.getElementById("webgl-bg");
+      const ctx = bg.getContext("2d");
+      const particlesCanvas = document.getElementById("particle-canvas");
+      const particlesCtx = particlesCanvas.getContext("2d");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let animationId;
       const particles = [];
+      const maxParticles = 48;
+      let lastBurstAt = 0;
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth; height = window.innerHeight;
+        width = window.innerWidth;
+        height = window.innerHeight;
+
         [bg, particlesCanvas].forEach((canvas) => {
           canvas.width = Math.floor(width * dpr);
           canvas.height = Math.floor(height * dpr);
-          canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
         });
+
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         particlesCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       function drawBackground(time) {
-        const gradient = ctx.createRadialGradient(width * .5, height * .45, 0, width * .5, height * .45, Math.max(width, height) * .7);
-        gradient.addColorStop(0, '#123e4c'); gradient.addColorStop(.45, '#0a2132'); gradient.addColorStop(1, '#060911');
-        ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
-        ctx.save(); ctx.globalAlpha = .22; ctx.strokeStyle = '#39C5BB'; ctx.lineWidth = 1;
+        const gradient = ctx.createRadialGradient(
+          width * 0.5,
+          height * 0.45,
+          0,
+          width * 0.5,
+          height * 0.45,
+          Math.max(width, height) * 0.7
+        );
+
+        gradient.addColorStop(0, "#123e4c");
+        gradient.addColorStop(0.45, "#0a2132");
+        gradient.addColorStop(1, "#060911");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.strokeStyle = "#39C5BB";
+        ctx.lineWidth = 1;
+
         for (let i = 0; i < 12; i++) {
-          const y = height * (.2 + i * .06) + Math.sin(time / 1200 + i) * 18;
+          const y = height * (0.2 + i * 0.06) + Math.sin(time / 1200 + i) * 18;
           ctx.beginPath();
-          for (let x = 0; x <= width; x += 12) ctx.lineTo(x, y + Math.sin(x / 90 + time / 900) * (8 + i));
+
+          for (let x = 0; x <= width; x += 12) {
+            ctx.lineTo(x, y + Math.sin(x / 90 + time / 900) * (8 + i));
+          }
+
           ctx.stroke();
         }
+
         ctx.restore();
+      }
+
+      function makeParticle(x = Math.random() * width, y = height + 20) {
+        return {
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: -(Math.random() * 1.2 + 0.3),
+          size: Math.random() * 14 + 9,
+          life: Math.random() * 0.8 + 0.2
+        };
       }
 
       function animate(time) {
         drawBackground(time);
         particlesCtx.clearRect(0, 0, width, height);
-        particles.forEach((p) => {
-          p.x += p.vx; p.y += p.vy; p.life -= .006;
-          if (p.life <= 0) Object.assign(p, makeParticle(p.x, p.y));
-          particlesCtx.globalAlpha = Math.max(0, p.life); particlesCtx.fillStyle = '#6ef7ee';
-          particlesCtx.font = `${p.size}px sans-serif`; particlesCtx.fillText('♪', p.x, p.y);
+
+        particles.forEach((particle) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.life -= 0.006;
+
+          if (particle.life <= 0) {
+            Object.assign(particle, makeParticle(particle.x, particle.y));
+          }
+
+          particlesCtx.globalAlpha = Math.max(0, particle.life);
+          particlesCtx.fillStyle = "#6ef7ee";
+          particlesCtx.font = `${particle.size}px sans-serif`;
+          particlesCtx.fillText("♪", particle.x, particle.y);
         });
+
         particlesCtx.globalAlpha = 1;
         animationId = requestAnimationFrame(animate);
       }
 
-      function makeParticle(x = Math.random() * width, y = height + 20) {
-        return { x, y, vx: (Math.random() - .5) * .5, vy: -(Math.random() * 1.2 + .3), size: Math.random() * 14 + 9, life: Math.random() * .8 + .2 };
+      function burst(x, y) {
+        const now = performance.now();
+
+        if (now - lastBurstAt < 55) {
+          return;
+        }
+
+        lastBurstAt = now;
+
+        for (let i = 0; i < 2 && particles.length < maxParticles; i++) {
+          particles.push(makeParticle(x + (Math.random() - 0.5) * 24, y));
+        }
       }
 
-      function burst(x, y) { for (let i = 0; i < 5; i++) particles.push(makeParticle(x + (Math.random() - .5) * 30, y)); }
       resize();
-      for (let i = 0; i < 34; i++) particles.push(makeParticle());
-      window.addEventListener('resize', resize, { passive: true });
-      window.addEventListener('pointermove', (event) => { if (!prefersReducedMotion) burst(event.clientX, event.clientY); }, { passive: true });
-      if (prefersReducedMotion) drawBackground(0); else animationId = requestAnimationFrame(animate);
 
-      const sections = document.querySelectorAll('.content-sec');
-      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); }), { threshold: .12 });
+      for (let i = 0; i < 18; i++) {
+        particles.push(makeParticle());
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", (event) => {
+        if (!prefersReducedMotion) {
+          burst(event.clientX, event.clientY);
+        }
+      }, { passive: true });
+
+      if (prefersReducedMotion) {
+        drawBackground(0);
+      } else {
+        animationId = requestAnimationFrame(animate);
+      }
+
+      const sections = document.querySelectorAll(".content-sec");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
       sections.forEach((section) => observer.observe(section));
-      document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) { event.preventDefault(); target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' }); }
-      }));
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const target = document.querySelector(link.getAttribute("href"));
+
+          if (target) {
+            event.preventDefault();
+            target.scrollIntoView({
+              behavior: prefersReducedMotion ? "auto" : "smooth"
+            });
+          }
+        });
+      });
     })();
   </script>
 </body>
